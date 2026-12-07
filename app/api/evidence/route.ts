@@ -14,7 +14,7 @@ export async function GET() {
   try {
     const { address } = await readDeployment();
     const latest = await publicClient.getBlockNumber();
-    const from = latest > deploymentBlock + 4999n ? latest - 4999n : deploymentBlock;
+    const from = latest > deploymentBlock + 99n ? latest - 99n : deploymentBlock;
     const logs = await publicClient.getLogs({ address, fromBlock: from, toBlock: latest });
     const parsed = parseEventLogs({ abi: vaultAbi, logs, eventName: [...show] }).reverse().slice(0, 30);
     const receiptHashes = [...new Set(parsed.map(log => log.transactionHash).filter((hash): hash is Hash => hash !== null))];

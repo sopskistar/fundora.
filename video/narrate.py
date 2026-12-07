@@ -1,5 +1,6 @@
 """Generate one offline Kokoro voice and timed caption files from the storyboard."""
 import json
+import os
 import re
 import sys
 import wave
@@ -15,9 +16,9 @@ options.intra_op_num_threads = 2
 options.inter_op_num_threads = 1
 options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
 voice = Kokoro.from_session(ort.InferenceSession(model, sess_options=options, providers=["CPUExecutionProvider"]), voices)
-output = Path("artifacts/video")
+output = Path(os.environ.get("FUNDORA_VIDEO_DIR", "artifacts/video"))
 output.mkdir(parents=True, exist_ok=True)
-storyboard = json.loads(Path("video/storyboard.json").read_text())
+storyboard = json.loads(Path(os.environ.get("FUNDORA_STORYBOARD", "video/storyboard.json")).read_text())
 captions = []
 full = []
 rate = 24000
@@ -69,7 +70,7 @@ for scene in storyboard:
         if end > len(audio):
             raise RuntimeError(f"Voice segment exceeds {scene['id']} scene length.")
         audio[position:end] = words
-        captions.append((scene["start"] + position / rate, scene["start"] + end / rate, text))
+        captions.append((scene["start"] + position / rate, scene["start"] + end / rate, text.replace("Tape Out", "TapeOut").replace("F M", "FM")))
         position = end + int(gap * rate)
     write_wave(output / f"{scene['id']}.wav", audio)
     full.append(audio)

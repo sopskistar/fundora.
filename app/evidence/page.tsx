@@ -2,7 +2,7 @@ import Link from "next/link";
 import { asset, assetLabel, amount, chain, circuitId, explorer, processor, vault, environment } from "../../lib/chain";
 import { CountMetric } from "../count-metric";
 import { LiveReceiptStrip } from "../receipts";
-import { verifiedMainnetEvidence } from "../../lib/mainnet-evidence";
+import { archivedOrderReceipts, verifiedMainnetEvidence } from "../../lib/mainnet-evidence";
 import fork from "../../evidence/fork.json";
 
 export const metadata = { title: "Live evidence" };
@@ -63,7 +63,7 @@ export default function Evidence() {
       ].map(([label, value]) => <div className="metric" key={label}><span>{label}</span><strong><CountMetric value={Number(value.replaceAll(",", ""))} /></strong></div>)}
     </div>
     <p className="hint">Amounts above use {assetLabel}. Each funded order conserved its total across the initial payout, settlement or refund, and remaining liability.</p>
-    <div className="section"><h2>Transaction receipts</h2><LiveReceiptStrip /></div>
+    <div className="section"><h2>Transaction receipts</h2><LiveReceiptStrip archive={archivedOrderReceipts()} /></div>
     {archive && <details className="order-box" open><summary>Full mainnet demonstration receipts</summary>
       <div className="evidence-list">{archive.receipts.map(record => <div className="lab-case" key={record.hash}>
         <strong>{record.label}</strong>

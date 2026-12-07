@@ -48,6 +48,8 @@ Amounts in this table are nonredeemable FDO-DEMO units. All 13 successful receip
 
 Both deployed contracts have a Sourcify exact match. [Fundora vault source](https://sourcify.dev/server/verify-ui/jobs/780fb569-2e93-4d20-b5c4-619b13a12a05) · [FDO-DEMO source](https://sourcify.dev/server/verify-ui/jobs/46e56e0a-709a-435e-982b-3f08d58e229f)
 
+![Confirmed mainnet settlement in the Fundora application](public/fundora-mainnet-receipt.webp)
+
 ## Verification
 
 | Check | Evidence |

@@ -36,6 +36,10 @@ try {
       await page.getByRole("button", { name: "Connect wallet" }).click();
       await expect(page.getByText(`Using the ${role} wallet.`)).toBeVisible();
     }
+    await page.goto("/orders");
+    await page.getByRole("button", { name: "Load my orders" }).click();
+    await expect(page.getByRole("link", { name: "#1 · Custom outfit (Fundora demo)" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "#2 · Custom outfit (Fundora demo)" })).toBeVisible();
     await context.close();
   }
   const page = await browser.newPage({ baseURL });

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5,
+    "line": "Pay part upfront. Keep the rest protected until delivery."
+  },
+  {
+    "id": "problem",
+    "start": 5,
+    "end": 24,
+    "line": "In Port Harcourt, a customer paid for outfits that were unfinished before a wedding trip. Nigeria Info F M reported the story. Lagos consumer authorities also received complaints about delayed and abandoned artisan work. Tailors still need to buy materials before they can begin."
+  },
+  {
+    "id": "split",
+    "start": 24,
+    "end": 43,
+    "line": "Fundora puts the split and the delivery terms in one order link. For this illustrative hundred thousand naira outfit, forty thousand goes to the tailor upfront. Sixty thousand stays protected. Both parties see the deadline, the acceptance criteria, and the refund conditions before the customer pays."
+  },
+  {
+    "id": "settle",
+    "start": 43,
+    "end": 75,
+    "line": "Here is the merchant order form. The tailor sets the payment split and shares an order link. This completed order used Fundora demo units on X Layer mainnet. The customer accepted the terms and funded the order. Funding paid forty thousand units to the tailor and protected sixty thousand. After the tailor submitted delivery, the customer accepted it. Tape Out authorized the protected payout, bringing the tailor’s total to a hundred thousand demo units."
+  },
+  {
+    "id": "refund",
+    "start": 75,
+    "end": 96,
+    "line": "The second mainnet order ended in eligible cancellation. The merchant approved it and the protected sixty thousand demo units returned to the customer. The tailor kept the forty thousand already released. Fundora cannot automatically recover that upfront payment. The receipt shows that no funds remain protected."
+  },
+  {
+    "id": "proof",
+    "start": 96,
+    "end": 122,
+    "line": "Fundora uses Cerebr circuit one on X Layer. It evaluates two conditions that the vault derives from the caller’s role and the order state. The vault also checks the exact amount, recipient, and order commitment. In Break Fundora, a read-only call tried to pay the merchant before the customer accepted delivery. Both official network endpoints observed the rejection. The protected amount remained unchanged."
+  },
+  {
+    "id": "market",
+    "start": 122,
+    "end": 142,
+    "line": "We start with independent Nigerian tailors who take orders through WhatsApp and Instagram. Direct outreach and fashion networks give us a path to pilot customers. Merchants could pay on completed orders or subscribe for branded links and reporting. Clearer deposits and reusable order records give both parties a reason to return."
+  },
+  {
+    "id": "close",
+    "start": 142,
+    "end": 151,
+    "line": "Fundora. Pay part upfront. Keep the rest protected until delivery. Try the order and follow the evidence."
+  }
+]

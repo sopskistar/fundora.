@@ -43,6 +43,7 @@ export const vaultAbi = parseAbi([
   "function asset() view returns (address)",
   "function decimals() view returns (uint8)",
   "function liability() view returns (uint256)",
+  "function orderCount() view returns (uint256)",
   "event OrderCreated(uint256 indexed id, address indexed merchant, address indexed customer, bytes32 termsHash)",
   "event TermsAccepted(uint256 indexed id, bytes32 termsHash)",
   "event OrderFunded(uint256 indexed id, uint256 total, uint256 released, uint256 protectedAmount)",

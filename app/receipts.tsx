@@ -23,7 +23,7 @@ const historical: RecordItem[] = fork.transactions.map(transaction => {
   return record;
 });
 
-export function LiveReceiptStrip() {
+export function LiveReceiptStrip({ archive = [] }: { archive?: RecordItem[] }) {
   const [live, setLive] = useState<LiveEvidence>();
   const [error, setError] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -45,13 +45,13 @@ export function LiveReceiptStrip() {
     return () => { active = false; clearInterval(timer); };
   }, []);
 
-  const publicRecords = live?.source === "mainnet" && live.records.length ? live.records : undefined;
+  const publicRecords = live?.source === "mainnet" && live.records.length ? live.records : archive.length ? archive : undefined;
   const records = publicRecords || historical;
   const label = publicRecords ? live?.block ? `Confirmed X Layer mainnet receipts through block ${live.block}.` : "Archived receipts from X Layer mainnet." : "Historical local X Layer fork receipts · demonstration activity.";
   return <>
     <p>{label}</p>
-    {error && <p className="notice" role="status">Live receipt data is unavailable. The historical fork record is shown below.</p>}
-    {live?.source === "mainnet" && !publicRecords && <p className="hint">No confirmed mainnet receipts in the current 5,000-block read window.</p>}
+    {error && <p className="notice" role="status">Live receipt data is unavailable. Previously verified receipts are shown below.</p>}
+    {live?.source === "mainnet" && !publicRecords && <p className="hint">No confirmed mainnet receipts in the current 100-block read window.</p>}
     {records.length > 0 ? <>
       <div className={`receipt-track ${paused ? "paused" : ""}`}>
         <div className="receipt-row">

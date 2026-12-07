@@ -1,3 +1,4 @@
+import { archivedOrderReceipts } from "../lib/mainnet-evidence";
 import { hasDemoVideo } from "../lib/demo-media";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +35,6 @@ export default function Home() {
         <div className="research-links"><a href="https://www.nigeriainfo.fm/port-harcourt/news/homepage/port-harcourt-residents-lament-poor-service-from-local-artisans/">Nigeria Info FM</a><a href="https://www.pulse.ng/story/how-to-report-artisans-lascopa-lagos-2026112510530386803">Pulse Nigeria</a></div>
       </div>
     </div></section>
-    <section className="wrap section evidence-section"><h2>Follow the money.</h2><LiveReceiptStrip /><div className="buttons"><Link href="/evidence" className="button secondary">Read the evidence</Link>{hasDemoVideo && <Link href="/demo#watch" className="button">Watch demo</Link>}</div></section>
+    <section className="wrap section evidence-section"><h2>Follow the money.</h2><LiveReceiptStrip archive={archivedOrderReceipts()} /><div className="buttons"><Link href="/evidence" className="button secondary">Read the evidence</Link>{hasDemoVideo && <Link href="/demo#watch" className="button">Watch demo</Link>}</div></section>
   </>;
 }

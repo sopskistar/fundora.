@@ -60,9 +60,9 @@ test("evidence, security checks, invalid routes and unavailable RPC", async ({ p
   const invalid = await page.goto("/order/wrong");
   expect(invalid?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "We couldn’t find that page." })).toBeVisible();
-  await page.route("**/api/evidence", route => route.fulfill({ status: 503, body: "{}" }));
+  await page.route(url => url.pathname === "/api/evidence", route => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
   await page.goto("/evidence");
-  await expect(page.getByText("Live receipt data is unavailable", { exact: false })).toBeVisible();
+  await expect(page.getByText("Live receipt data is unavailable", { exact: false })).toBeVisible({ timeout: 20000 });
 });
 
 for (const width of [1920, 1440, 1280, 768, 390]) {

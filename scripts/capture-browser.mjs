@@ -5,9 +5,11 @@ import { chromium } from "@playwright/test";
 const root = process.env.FUNDORA_BROWSER_URL || "http://127.0.0.1:3030";
 const executablePath = process.env.FUNDORA_CHROMIUM;
 const demo = process.argv.includes("--demo");
+const recording = process.env.FUNDORA_VIDEO_DIR || "artifacts/video";
+const mainnet = Boolean(process.env.FUNDORA_STORYBOARD);
 const reference = process.argv.includes("--reference");
 const viewport = { width: 1920, height: 1080 };
-const folder = demo ? "artifacts/video/raw" : "artifacts/motion/raw";
+const folder = demo ? `${recording}/raw` : "artifacts/motion/raw";
 mkdirSync(folder, { recursive: true });
 
 const browser = await chromium.launch({ executablePath });
@@ -53,9 +55,9 @@ async function record(id, path, action, duration) {
 }
 
 if (demo) {
-  const storyboard = JSON.parse(readFileSync("video/storyboard.json", "utf8"));
+  const storyboard = JSON.parse(readFileSync(process.env.FUNDORA_STORYBOARD || "video/storyboard.json", "utf8"));
   const scenes = {
-    hook: ["/", async page => { await page.screenshot({ path: "artifacts/video/thumbnail.png" }); }],
+    hook: ["/", async page => { await page.screenshot({ path: `${recording}/thumbnail.png` }); }],
     problem: ["/", async page => { await to(page, "#research", "center"); }],
     split: ["/", async page => {
       await to(page, "#calculator", "center");
@@ -75,7 +77,7 @@ if (demo) {
       await to(page, ".order-layout");
       await hold(page, 10);
       await open(page, "/evidence");
-      const settlement = page.locator("#evidence .lab-case").filter({ hasText: "Protected settlement" });
+      const settlement = page.locator("#evidence .lab-case").filter({ hasText: mainnet ? "Accept delivery and settle using TapeOut" : "Protected settlement" });
       await settlement.scrollIntoViewIfNeeded();
     }],
     refund: ["/order/2", async page => {
@@ -83,10 +85,10 @@ if (demo) {
       await to(page, ".order-layout");
       await hold(page, 12);
       await open(page, "/evidence");
-      await page.locator("#evidence .lab-case").filter({ hasText: "Protected refund" }).scrollIntoViewIfNeeded();
+      await page.locator("#evidence .lab-case").filter({ hasText: mainnet ? "Approve cancellation and refund using TapeOut" : "Protected refund" }).scrollIntoViewIfNeeded();
     }],
     proof: ["/break", async page => {
-      await page.getByText("Withdraw before acceptance").click();
+      await page.getByText(mainnet ? "Withdraw before delivery acceptance" : "Withdraw before acceptance").click();
       await hold(page, 12);
       await open(page, "/evidence");
       await to(page, ".order-layout", "center");
