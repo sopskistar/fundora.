@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fundora-one-iota.vercel.app"),
   title: { default: "Fundora — Protected payments for custom orders", template: "%s | Fundora" },
   description: "Give Nigerian businesses the money they need to start working while protecting the remaining customer payment until agreed delivery conditions are met.",
 };

@@ -1,0 +1,429 @@
+{
+  "environment": "X Layer mainnet",
+  "planSha256": "0fb639781c2b9c87ec870e9cfb11e2a5f06b0322937d68a8bb84f6ce0593bc5d",
+  "chainId": 196,
+  "vault": "0x2A35838CAbC3f3aC32E9A732Bd1021513acd7694",
+  "asset": "0x4c77477C2d2B05B9b004b3E2fB7aEa8bE8c18f9A",
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "circuit": 1,
+  "receipts": [
+    {
+      "step": 1,
+      "label": "Deploy FDO-DEMO with customer as initial holder",
+      "hash": "0x20b8c1c9f8dd39673fc3f8d4066861237b57a8550fec969199e25d941d7df37b",
+      "block": "77906513",
+      "timestamp": "1796675549",
+      "gasUsed": "547036",
+      "effectiveGasPrice": "20000001",
+      "events": []
+    },
+    {
+      "step": 2,
+      "label": "Deploy Fundora vault with FDO-DEMO",
+      "hash": "0x618b20ecfd30f4f67dcae5dce4eac427e40cbec545f817b0526408d647efb1b4",
+      "block": "77907676",
+      "timestamp": "1796676712",
+      "gasUsed": "2149059",
+      "effectiveGasPrice": "20000001",
+      "events": []
+    },
+    {
+      "step": 3,
+      "label": "Create order 1",
+      "hash": "0x6b487f8635962890cc2c40f99da74a59abfe4d5e53a89f0cd3116cf7c224feb5",
+      "block": "77907690",
+      "timestamp": "1796676726",
+      "gasUsed": "283182",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "OrderCreated",
+          "args": {
+            "id": "1",
+            "merchant": "0x0FC08Adeaf61382Bab9d0F45D8FFD5df9d2E75b6",
+            "customer": "0xcff418dfA87858E82a537114E1Cb7732E6501658",
+            "termsHash": "0xf6177a2026e11518a02556928b2f8079cea6502a3b146e75c602c910431f4dad"
+          }
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "label": "Accept order 1 terms",
+      "hash": "0xb2aeaade9c2c701c7c3546510dd94e7420a684473784929267729c568e5f4483",
+      "block": "77907698",
+      "timestamp": "1796676734",
+      "gasUsed": "37870",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "TermsAccepted",
+          "args": {
+            "id": "1",
+            "termsHash": "0xf6177a2026e11518a02556928b2f8079cea6502a3b146e75c602c910431f4dad"
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "label": "Approve exact funding amount for order 1",
+      "hash": "0x3a962b4beba130e08a973a7550d4f42cba0aa1b0fa9482e0c7f256a49a5e4a33",
+      "block": "77907704",
+      "timestamp": "1796676740",
+      "gasUsed": "46342",
+      "effectiveGasPrice": "20000001",
+      "events": []
+    },
+    {
+      "step": 6,
+      "label": "Fund order 1",
+      "hash": "0xb3b1e5a70e4bad6bea1a7bbbb4a97133f66961e7a4c752f09ee50f99c1d573f9",
+      "block": "77907709",
+      "timestamp": "1796676745",
+      "gasUsed": "154555",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "OrderFunded",
+          "args": {
+            "id": "1",
+            "total": "100000000000",
+            "released": "40000000000",
+            "protectedAmount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "label": "Submit delivery",
+      "hash": "0x4ad18d7f6e17bde473731a7ba7e11d4f950520cf572eb34f3b801f74e3b896b7",
+      "block": "77907716",
+      "timestamp": "1796676752",
+      "gasUsed": "34912",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "DeliverySubmitted",
+          "args": {
+            "id": "1"
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "label": "Accept delivery and settle using TapeOut",
+      "hash": "0x5087234f79b87bb4e6181fffe29082eb290dae90b747e3faf46a4f1912ed889c",
+      "block": "77907722",
+      "timestamp": "1796676758",
+      "gasUsed": "100915",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "TapeOutDecision",
+          "args": {
+            "id": "1",
+            "commitment": "0xdee55c011db01ed5e052375e12076b8e426f29f63cc7e0af231c631275f56234",
+            "action": 0,
+            "input": 3,
+            "output": "0x01"
+          }
+        },
+        {
+          "eventName": "OrderClosed",
+          "args": {
+            "id": "1",
+            "action": 0,
+            "recipient": "0x0FC08Adeaf61382Bab9d0F45D8FFD5df9d2E75b6",
+            "amount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "label": "Create order 2",
+      "hash": "0xe2b042911080f18edf7370c8bc2c30568ccf6cffcdc9105ba767f2f74a217d79",
+      "block": "77907729",
+      "timestamp": "1796676765",
+      "gasUsed": "266082",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "OrderCreated",
+          "args": {
+            "id": "2",
+            "merchant": "0x0FC08Adeaf61382Bab9d0F45D8FFD5df9d2E75b6",
+            "customer": "0xcff418dfA87858E82a537114E1Cb7732E6501658",
+            "termsHash": "0x7a475ba9a5765600c09dea484a6f2aac33ec0fc5662443e7809072c8a2b5ad12"
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "label": "Accept order 2 terms",
+      "hash": "0xf2a67e3008921c5df632ae4e8bae2239d113a024de427576c37e170f04c0c47b",
+      "block": "77907738",
+      "timestamp": "1796676774",
+      "gasUsed": "37858",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "TermsAccepted",
+          "args": {
+            "id": "2",
+            "termsHash": "0x7a475ba9a5765600c09dea484a6f2aac33ec0fc5662443e7809072c8a2b5ad12"
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "label": "Approve exact funding amount for order 2",
+      "hash": "0x555f4949378499fe172a261d592f66d7e090edd2e77514ae03f031bda62068cd",
+      "block": "77907746",
+      "timestamp": "1796676782",
+      "gasUsed": "46342",
+      "effectiveGasPrice": "20000001",
+      "events": []
+    },
+    {
+      "step": 12,
+      "label": "Fund order 2",
+      "hash": "0xaa7cf6a16cf1b6e23a9d4f64d938ce8ab708efe8259089b916b604bd8a225505",
+      "block": "77907753",
+      "timestamp": "1796676789",
+      "gasUsed": "137443",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "OrderFunded",
+          "args": {
+            "id": "2",
+            "total": "100000000000",
+            "released": "40000000000",
+            "protectedAmount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "label": "Approve cancellation and refund using TapeOut",
+      "hash": "0x2f04c9863bc0d873a9b8bc83bc9c07589fded5ec8247bc998040c4ded6c39cfd",
+      "block": "77907761",
+      "timestamp": "1796676797",
+      "gasUsed": "93747",
+      "effectiveGasPrice": "20000001",
+      "events": [
+        {
+          "eventName": "TapeOutDecision",
+          "args": {
+            "id": "2",
+            "commitment": "0x0441bae307a8d002605ce1b57a44f011587836fbcf26144c8e6210addcc8108b",
+            "action": 1,
+            "input": 3,
+            "output": "0x01"
+          }
+        },
+        {
+          "eventName": "OrderClosed",
+          "args": {
+            "id": "2",
+            "action": 1,
+            "recipient": "0xcff418dfA87858E82a537114E1Cb7732E6501658",
+            "amount": "60000000000"
+          }
+        }
+      ]
+    }
+  ],
+  "accounting": {
+    "firstOrder": {
+      "merchant": "0x0FC08Adeaf61382Bab9d0F45D8FFD5df9d2E75b6",
+      "terms": {
+        "customer": "0xcff418dfA87858E82a537114E1Cb7732E6501658",
+        "resolver": "0x0000000000000000000000000000000000000000",
+        "total": "100000000000",
+        "upfront": "40000000000",
+        "deadline": "1796696305",
+        "reviewPeriod": "60",
+        "service": "Custom outfit (Fundora demo)",
+        "acceptance": "Fit and finish accepted by the customer at collection."
+      },
+      "termsHash": "0xf6177a2026e11518a02556928b2f8079cea6502a3b146e75c602c910431f4dad",
+      "released": "40000000000",
+      "settled": "60000000000",
+      "refunded": "0",
+      "resolveBy": "0",
+      "status": 6
+    },
+    "secondOrder": {
+      "merchant": "0x0FC08Adeaf61382Bab9d0F45D8FFD5df9d2E75b6",
+      "terms": {
+        "customer": "0xcff418dfA87858E82a537114E1Cb7732E6501658",
+        "resolver": "0x0000000000000000000000000000000000000000",
+        "total": "100000000000",
+        "upfront": "40000000000",
+        "deadline": "1796696305",
+        "reviewPeriod": "60",
+        "service": "Custom outfit (Fundora demo)",
+        "acceptance": "Fit and finish accepted by the customer at collection."
+      },
+      "termsHash": "0x7a475ba9a5765600c09dea484a6f2aac33ec0fc5662443e7809072c8a2b5ad12",
+      "released": "40000000000",
+      "settled": "0",
+      "refunded": "60000000000",
+      "resolveBy": "0",
+      "status": 7
+    },
+    "liability": "0"
+  },
+  "totalFeeWei": "78706863935343",
+  "finalTokenBalances": {
+    "merchant": "140000000000",
+    "customer": "9860000000000",
+    "vault": "0"
+  },
+  "attacks": [
+    {
+      "title": "Withdraw before delivery acceptance",
+      "actor": "Merchant",
+      "order": "1",
+      "block": "77907709",
+      "action": 0,
+      "reason": "NotAuthorized",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "title": "Approve a customer\u2019s delivery from another wallet",
+      "actor": "Deployer",
+      "order": "1",
+      "block": "77907716",
+      "action": 0,
+      "reason": "NotAuthorized",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "title": "Cancel before the review period expires",
+      "actor": "Customer",
+      "order": "1",
+      "block": "77907709",
+      "action": 4,
+      "reason": "WindowOpen",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "title": "Replay an already settled TapeOut decision",
+      "actor": "Customer",
+      "order": "1",
+      "block": "77907761",
+      "action": 0,
+      "reason": "ActionMismatch",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      }
+    },
+    {
+      "title": "Reuse order A authorization on order B",
+      "actor": "Customer",
+      "order": "2",
+      "block": "77907761",
+      "action": 0,
+      "reason": "ActionMismatch",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      }
+    },
+    {
+      "title": "Issue a second refund after cancellation",
+      "actor": "Merchant",
+      "order": "2",
+      "block": "77907761",
+      "action": 1,
+      "reason": "InvalidState",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      }
+    }
+  ],
+  "sources": {
+    "vault": "https://sourcify.dev/server/verify-ui/jobs/780fb569-2e93-4d20-b5c4-619b13a12a05",
+    "asset": "https://sourcify.dev/server/verify-ui/jobs/46e56e0a-709a-435e-982b-3f08d58e229f"
+  }
+}

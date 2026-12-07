@@ -21,3 +21,18 @@ Use the [fork setup](deployment.md). The fork snapshot in [fork.json](../evidenc
 | Merchant-approved cancellation | 100,000 | 40,000 | 0 | 60,000 | 0 |
 
 These are FDO-DEMO units on a local fork. They have no conversion or redemption rights. No independent security audit has been performed.
+
+## Browser QA
+
+Playwright Chromium reported **11 passing tests** against the production-built app. The suite covered both wallet roles on the isolated fork, confirmation and final receipts, simulator outcomes, wallet-unavailable and RPC-unavailable states, invalid order routes, scrolling, a live-moving receipt strip and reduced motion. Responsive screenshots were captured at 1920, 1440, 1280, 768 and 390 CSS pixels. The initial dev-mode run overlapped a restart. The production-mode rerun produced a complete report.
+
+The public Vercel endpoint returned HTTP 200 and its evidence API reported the mainnet vault as unconfigured. ESLint, TypeScript, Foundry formatting and the npm audit passed.
+
+Both reproducible fork cases also passed through `https://xlayerrpc.okx.com` at the same pinned block. The unsigned rehearsal cross-checked the current processor bytecode, netlist, truth table, fee quote and placeholder address balances across both official endpoints.
+
+
+## Public mainnet
+
+The exact signed plan completed on X Layer mainnet. Both official RPCs agreed on every receipt. The two payout receipts, at blocks 77907722 and 77907761, recorded a positive TapeOut decision and the expected 60,000-unit movement. Both orders conserved principal and the aggregate protected liability ended at zero. [Public evidence archive](../evidence/mainnet.json)
+
+Six additional read-only checks against the deployed vault matched across both official RPCs. The checks covered role authorization, review windows, replay, cross-order reuse and duplicate refunds. The archive records each block and result.

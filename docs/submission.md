@@ -28,7 +28,7 @@ Test a 0.5%–1% fee on completed orders and optional subscriptions for branded 
 
 ## X Layer and TapeOut
 
-The Fundora vault calls the existing Cerebr processor on X Layer chain 196. Circuit 1 evaluates authenticated caller authority and eligibility inputs derived from the current order. The vault requires a true circuit result and independently enforces all limits. It binds both outcomes to the accepted terms and prevents cross-order and replay use. Both outcomes were executed using the authentic processor on a local mainnet fork pinned to block 77885023. Physical delivery is evaluated by the parties. [Evidence specification](tapeout-integration.md)
+The Fundora vault calls the existing Cerebr processor on X Layer chain 196. Circuit 1 evaluates authenticated caller authority and eligibility inputs derived from the current order. The vault requires a true circuit result and independently enforces all limits. It binds both outcomes to the accepted terms and prevents cross-order and replay use. Both outcomes executed on X Layer mainnet. Each closing receipt records the same positive Cerebr result and the exact protected payout or refund. Physical delivery is evaluated by the parties. [Evidence specification](tapeout-integration.md)
 
 ## Processor and circuit
 
@@ -36,16 +36,25 @@ The Fundora vault calls the existing Cerebr processor on X Layer chain 196. Circ
 
 ## Fundora contract addresses
 
-Use only verified public deployment records here when available. The addresses in [evidence/fork.json](../evidence/fork.json) are local fork addresses and cannot be used as public contract addresses.
+- Fundora vault — `0x2A35838CAbC3f3aC32E9A732Bd1021513acd7694`. [Deployment](https://www.okx.com/web3/explorer/xlayer/tx/0x618b20ecfd30f4f67dcae5dce4eac427e40cbec545f817b0526408d647efb1b4)
+- FDO-DEMO — `0x4c77477C2d2B05B9b004b3E2fB7aEa8bE8c18f9A`. [Deployment](https://www.okx.com/web3/explorer/xlayer/tx/0x20b8c1c9f8dd39673fc3f8d4066861237b57a8550fec969199e25d941d7df37b)
+- Successful order — 40,000 demo units upfront and 60,000 at delivery acceptance. [Funding](https://www.okx.com/web3/explorer/xlayer/tx/0xb3b1e5a70e4bad6bea1a7bbbb4a97133f66961e7a4c752f09ee50f99c1d573f9) · [TapeOut settlement](https://www.okx.com/web3/explorer/xlayer/tx/0x5087234f79b87bb4e6181fffe29082eb290dae90b747e3faf46a4f1912ed889c)
+- Cancelled order — 40,000 demo units upfront and 60,000 refunded. [Funding](https://www.okx.com/web3/explorer/xlayer/tx/0xaa7cf6a16cf1b6e23a9d4f64d938ce8ab708efe8259089b916b604bd8a225505) · [TapeOut refund](https://www.okx.com/web3/explorer/xlayer/tx/0x2f04c9863bc0d873a9b8bc83bc9c07589fded5ec8247bc998040c4ded6c39cfd)
+
+Both deployed contracts have a Sourcify exact match. [Fundora vault source](https://sourcify.dev/server/verify-ui/jobs/780fb569-2e93-4d20-b5c4-619b13a12a05) · [FDO-DEMO source](https://sourcify.dev/server/verify-ui/jobs/46e56e0a-709a-435e-982b-3f08d58e229f)
+
+Verified liabilities after both outcomes: zero. [Full record](../evidence/mainnet.json)
 
 ## Public access and repository
 
 Repository: [sopskistar/fundora.](https://github.com/sopskistar/fundora.)
+Video is pending final capture from the verified public application.
+
 Production: [Fundora](https://fundora-one-iota.vercel.app) · [Interactive tutorial](https://fundora-one-iota.vercel.app/demo) · [Evidence](https://fundora-one-iota.vercel.app/evidence) · [Break Fundora](https://fundora-one-iota.vercel.app/break).
 
 ## Work completed during the event
 
-Consumer and market research, the Fundora order state machine and demo asset, the mutable-funds boundary, a verified TapeOut circuit integration, both on-fork payouts, a mobile web workflow, tutorial and security evidence.
+Consumer and market research, the Fundora order state machine and demo asset, the mutable-funds boundary, a verified TapeOut circuit integration, both mainnet settlements, a mobile web workflow, tutorial and security evidence.
 
 ## Limitations and roadmap
 

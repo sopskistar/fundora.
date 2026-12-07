@@ -9,7 +9,9 @@ const run = (binary, args) => {
   if (result.status !== 0) throw new Error(`${binary} exited with ${result.status}`);
 };
 
-for (const item of storyboard) {
+const stage = process.argv[2];
+
+for (const item of stage === "--mix-only" ? [] : storyboard) {
   const seconds = item.end - item.start;
   const source = `${folder}/raw/${item.id}.webm`;
   const dest = `${folder}/segments/${item.id}.mp4`;
@@ -29,6 +31,8 @@ for (const item of storyboard) {
       "-i", source, "-t", String(seconds), "-an", "-vf", filters.join(","), ...encoding, dest]);
   }
 }
+
+if (stage === "--segments-only") process.exit();
 
 writeFileSync(`${folder}/concat.txt`, storyboard.map(scene => `file 'segments/${scene.id}.mp4'`).join("\n") + "\n");
 run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", `${folder}/concat.txt`,

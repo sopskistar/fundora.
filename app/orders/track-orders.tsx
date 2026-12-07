@@ -61,7 +61,7 @@ export function TrackOrders() {
       <p className="hint">Up to 30 orders from the most recent 20,000 blocks. Older orders remain available by number.</p>
       <div className="buttons"><WalletButton wallet={wallet} /><button className="button" onClick={load} disabled={pending || deploymentBlock === undefined}>{pending ? "Loading…" : "Load my orders"}</button></div>
       {orders?.length === 0 && <p className="notice">No recent orders were found for this wallet.</p>}
-      {orders && <ul>{orders.map(order => <li key={order.id}><Link href={`/order/${order.id}`}>#{order.id} · {order.service}</Link> — {statuses[order.status]}</li>)}</ul>}
+      {orders && <ul>{orders.map(order => <li key={order.id}><Link href={`/order/${order.id}`}>#{order.id} · {order.service}</Link> ({statuses[order.status]})</li>)}</ul>}
     </div>}
     {error && <p className="error" role="alert">{error}</p>}
   </section>;

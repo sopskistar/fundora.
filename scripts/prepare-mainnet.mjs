@@ -1,37 +1,61 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { rehearseMainnet } from "./rehearse-mainnet.mjs";
 import {
   createPublicClient, encodeAbiParameters, encodeDeployData, encodeFunctionData, formatEther,
-  getAddress, getContractAddress, http, keccak256, parseAbi, parseEther, serializeTransaction, zeroAddress,
+  getAddress, getContractAddress, http, isAddress, keccak256, parseAbi, parseEther, serializeTransaction, zeroAddress,
 } from "viem";
 
 const args = process.argv.slice(2);
-if (args.length !== 3) throw new Error("Pass the three unlocked public addresses: deployer, merchant, customer.");
-const [deployer, merchant, customer] = args.map(getAddress);
+if (args.length !== 3 || args.some(address => !isAddress(address))) throw new Error("Pass the three unlocked public addresses: deployer, merchant, customer.");
+const [deployer, merchant, customer] = args.map(address => getAddress(address));
 if (new Set([deployer, merchant, customer]).size !== 3 || [deployer, merchant, customer].includes(zeroAddress)) {
   throw new Error("Use three distinct, non-zero Fundora wallet addresses.");
 }
 
-const rpc = ["https://rpc.xlayer.tech", "https://xlayerrpc.okx.com"].map(url => createPublicClient({ transport: http(url, { timeout: 10000 }) }));
-const [primary, secondary] = rpc;
-const [tip, chainIds, prices, block, nonces, balances] = await Promise.all([
-  primary.getBlockNumber(),
+const rpcUrls = ["https://rpc.xlayer.tech", "https://xlayerrpc.okx.com"];
+const rpc = rpcUrls.map(url => createPublicClient({ transport: http(url, { timeout: 10000 }) }));
+const [primary] = rpc;
+const addresses = [deployer, merchant, customer];
+const [heads, chainIds, prices] = await Promise.all([
+  Promise.all(rpc.map(client => client.getBlockNumber())),
   Promise.all(rpc.map(client => client.getChainId())),
   Promise.all(rpc.map(client => client.getGasPrice())),
-  primary.getBlock({ blockTag: "latest" }),
-  Promise.all([deployer, merchant, customer].map(address => primary.getTransactionCount({ address, blockTag: "pending" }))),
-  Promise.all([deployer, merchant, customer].map(address => primary.getBalance({ address }))),
 ]);
 if (chainIds.some(id => id !== 196)) throw new Error("X Layer mainnet chain ID verification failed.");
-const secondaryBalances = await Promise.all([deployer, merchant, customer].map(address => secondary.getBalance({ address })));
-if (secondaryBalances.some((balance, index) => balance !== balances[index])) throw new Error("RPC balance reads differ. Retry once both endpoints agree.");
+const tip = heads.reduce((a, b) => a < b ? a : b);
+const [primaryState, secondaryState] = await Promise.all(rpc.map(async client => {
+  const [block, wallets] = await Promise.all([
+    client.getBlock({ blockNumber: tip }),
+    Promise.all(addresses.map(async address => {
+      const [balance, nonce, pendingNonce] = await Promise.all([
+        client.getBalance({ address, blockNumber: tip }),
+        client.getTransactionCount({ address, blockNumber: tip }),
+        client.getTransactionCount({ address, blockTag: "pending" }),
+      ]);
+      return { balance, nonce, pendingNonce };
+    })),
+  ]);
+  return { block, wallets };
+}));
+if (primaryState.block.hash !== secondaryState.block.hash || primaryState.wallets.some((wallet, index) => {
+  const other = secondaryState.wallets[index];
+  return wallet.balance !== other.balance || wallet.nonce !== other.nonce || wallet.pendingNonce !== other.pendingNonce;
+})) throw new Error("The official RPCs disagree on the block, balances or nonces. Retry when they agree.");
+if (primaryState.wallets.some(wallet => wallet.nonce !== wallet.pendingNonce)) {
+  throw new Error("A Fundora wallet has a pending transaction or has changed since the quoted block.");
+}
+const block = primaryState.block;
+const nonces = primaryState.wallets.map(wallet => wallet.nonce);
+const balances = primaryState.wallets.map(wallet => wallet.balance);
 
 const processor = "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF";
 const circuitAbi = parseAbi(["function eval(uint256 id, bytes input) view returns (bytes)", "function netlist(uint256 id) view returns (bytes)"]);
 await Promise.all(rpc.map(async client => {
   const [code, outputs, netlist] = await Promise.all([
-    client.getCode({ address: processor, blockNumber: tip - 10n }),
-    Promise.all(["0x00", "0x01", "0x02", "0x03"].map(input => client.readContract({ address: processor, abi: circuitAbi, functionName: "eval", args: [1n, input], blockNumber: tip - 10n }))),
-    client.readContract({ address: processor, abi: circuitAbi, functionName: "netlist", args: [1n], blockNumber: tip - 10n }),
+    client.getCode({ address: processor, blockNumber: tip }),
+    Promise.all(["0x00", "0x01", "0x02", "0x03"].map(input => client.readContract({ address: processor, abi: circuitAbi, functionName: "eval", args: [1n, input], blockNumber: tip }))),
+    client.readContract({ address: processor, abi: circuitAbi, functionName: "netlist", args: [1n], blockNumber: tip }),
   ]);
   if (!code || outputs.join() !== "0x00,0x00,0x00,0x01" || netlist !== "0x0000000300000200000004000004") {
     throw new Error("Current TapeOut code, netlist or truth table check failed.");
@@ -90,13 +114,17 @@ for (const id of [1n, 2n]) {
 const gasOracle = "0x420000000000000000000000000000000000000F";
 const oracleAbi = parseAbi(["function getL1Fee(bytes) view returns (uint256)"]);
 const operatorAbi = parseAbi(["function getOperatorFee(uint256) view returns (uint256)"]);
-const fees = await Promise.all(plans.map(async plan => {
+const rehearsed = process.env.FUNDORA_REHEARSE === "1";
+const quotedPlans = rehearsed
+  ? await rehearseMainnet({ rpcUrl: rpcUrls[0], block, plans, addresses, vault, asset, vaultAbi: vaultArtifact.abi })
+  : plans;
+const fees = await Promise.all(quotedPlans.map(async plan => {
   const serialized = serializeTransaction(plan.transaction);
   const [l1, operator] = await Promise.all([
     primary.readContract({ address: gasOracle, abi: oracleAbi, functionName: "getL1Fee", args: [serialized] }),
     primary.readContract({ address: gasOracle, abi: operatorAbi, functionName: "getOperatorFee", args: [plan.transaction.gas] }).catch(() => null),
   ]);
-  return { ...plan, l1, operator, ceiling: plan.transaction.gas * maxFeePerGas + l1 * 3n + (operator ?? 0n) * 3n };
+  return { ...plan, unsigned: serialized, l1, operator, ceiling: plan.transaction.gas * maxFeePerGas + l1 * 3n + (operator ?? 0n) * 3n };
 }));
 
 // Round recommended funding and the spending ceiling up to the next 0.00001 OKB.
@@ -106,14 +134,16 @@ const wallets = [deployer, merchant, customer].map((address, index) => {
   const ceiling = positions.reduce((sum, plan) => sum + plan.ceiling, 0n);
   const limit = ((ceiling + unit - 1n) / unit) * unit;
   return { name: ["fundora-deployer", "fundora-merchant", "fundora-customer"][index], address,
-    balanceOKB: formatEther(balances[index]), gasEstimate: positions.reduce((sum, plan) => sum + plan.estimateGas, 0n),
+    balanceOKB: formatEther(balances[index]), nonce: primaryState.wallets[index].nonce, pendingNonce: primaryState.wallets[index].pendingNonce,
+    estimatedCostOKB: formatEther(positions.reduce((sum, row) => sum + row.estimateGas * gasPrice + row.l1 + (row.operator ?? 0n), 0n)), gasEstimate: positions.reduce((sum, plan) => sum + plan.estimateGas, 0n),
     gasLimit: positions.reduce((sum, plan) => sum + plan.transaction.gas, 0n),
     spendingCeilingOKB: formatEther(limit), recommendedFundingOKB: formatEther(limit > balances[index] ? limit - balances[index] : 0n) };
 });
-const summary = { chainId: 196, quotedAtBlock: tip, processor, circuit: 1, expectedAsset: asset, expectedVault: vault,
+const summary = { chainId: 196, quotedAtBlock: tip, quotedBlockHash: block.hash, gasQuotesWei: prices, rehearsal: rehearsed ? "actual actors on isolated mainnet fork" : "prior pinned fork measurements", processor, circuit: 1, expectedAsset: asset, expectedVault: vault,
   runtimeInput: { deadline, tokenPrecision: 6 }, maxFeePerGas, operatorFeeSupported: fees.every(row => row.operator !== null),
   wallets, totalSpendingCeilingOKB: formatEther(wallets.reduce((sum, wallet) => sum + parseEther(wallet.spendingCeilingOKB), 0n)) };
 const json = (value) => JSON.stringify(value, (_, item) => typeof item === "bigint" ? item.toString() : item, 2);
-mkdirSync("artifacts", { recursive: true });
-writeFileSync("artifacts/mainnet-unsigned.json", json({ ...summary, bytecodeHash: { asset: keccak256(tokenArtifact.bytecode.object), vault: keccak256(vaultArtifact.bytecode.object) }, transactions: fees }) + "\n", { mode: 0o600 });
+const output = process.env.FUNDORA_PLAN_FILE || "artifacts/mainnet-unsigned.json";
+mkdirSync(dirname(output), { recursive: true });
+writeFileSync(output, json({ ...summary, bytecodeHash: { asset: keccak256(tokenArtifact.bytecode.object), vault: keccak256(vaultArtifact.bytecode.object) }, transactions: fees }) + "\n", { mode: 0o600 });
 console.log(json(summary));

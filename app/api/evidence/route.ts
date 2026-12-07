@@ -3,11 +3,14 @@ import { parseEventLogs, type Hash } from "viem";
 import { deploymentBlock, environment, publicClient, readDeployment, vault, vaultAbi } from "../../../lib/chain";
 import { receiptLabels, type LiveEvidence, type RecordItem } from "../../../lib/evidence";
 
+import { archivedOrderReceipts } from "../../../lib/mainnet-evidence";
+
 const show = ["OrderCreated", "TermsAccepted", "OrderFunded", "DeliverySubmitted", "OrderClosed"] as const;
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (!vault || deploymentBlock === undefined) return NextResponse.json({ source: "unconfigured", records: [] } satisfies LiveEvidence);
+  const archive = archivedOrderReceipts();
   try {
     const { address } = await readDeployment();
     const latest = await publicClient.getBlockNumber();
@@ -37,8 +40,14 @@ export async function GET() {
       records.push(record);
     }
 
-    return NextResponse.json({ source: environment === "mainnet" ? "mainnet" : "fork", block: latest.toString(), records } satisfies LiveEvidence);
+    const hashes = new Set(records.map(item => item.hash));
+    return NextResponse.json({
+      source: environment === "mainnet" ? "mainnet" : "fork",
+      block: latest.toString(),
+      records: [...records, ...archive.filter(item => !hashes.has(item.hash))],
+    } satisfies LiveEvidence);
   } catch {
+    if (archive.length) return NextResponse.json({ source: "mainnet", records: archive } satisfies LiveEvidence);
     return NextResponse.json({ error: "The configured RPC did not return verifiable receipts." }, { status: 503 });
   }
 }
