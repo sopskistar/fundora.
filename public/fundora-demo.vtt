@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00.160 --> 00:01.547
+Pay part upfront.
+
+00:01.717 --> 00:04.469
+Keep the rest protected until delivery.
+
+00:05.320 --> 00:08.136
+In Port Harcourt, a customer paid for outfits
+
+00:08.306 --> 00:10.695
+that were unfinished before a wedding trip.
+
+00:10.865 --> 00:13.937
+Nigeria Info FM reported the story.
+
+00:14.107 --> 00:20.166
+Lagos consumer authorities also received complaints about delayed and abandoned artisan work.
+
+00:20.336 --> 00:23.792
+Tailors still need to buy materials before they can begin.
+
+00:24.320 --> 00:28.075
+Fundora puts the split and the delivery terms in one order link.
+
+00:28.245 --> 00:33.621
+For this illustrative hundred thousand naira outfit, forty thousand goes to the tailor upfront.
+
+00:33.791 --> 00:35.796
+Sixty thousand stays protected.
+
+00:35.966 --> 00:39.230
+Both parties see the deadline, the acceptance criteria,
+
+00:39.400 --> 00:42.322
+and the refund conditions before the customer pays.
+
+00:43.320 --> 00:45.581
+Here is the merchant order form.
+
+00:45.752 --> 00:49.207
+The tailor sets the payment split and shares an order link.
+
+00:49.377 --> 00:54.092
+This completed order used Fundora demo units on X Layer mainnet.
+
+00:54.262 --> 00:57.633
+The customer accepted the terms and funded the order.
+
+00:57.803 --> 01:02.773
+Funding paid forty thousand units to the tailor and protected sixty thousand.
+
+01:02.943 --> 01:06.869
+After the tailor submitted delivery, the customer accepted it.
+
+01:07.039 --> 01:10.452
+TapeOut authorized the protected payout, bringing the
+
+01:10.622 --> 01:14.078
+tailor’s total to a hundred thousand demo units.
+
+01:15.320 --> 01:18.947
+The second mainnet order ended in eligible cancellation.
+
+01:19.117 --> 01:21.954
+The merchant approved it and the protected sixty
+
+01:22.124 --> 01:25.196
+thousand demo units returned to the customer.
+
+01:25.366 --> 01:28.459
+The tailor kept the forty thousand already released.
+
+01:28.629 --> 01:32.299
+Fundora cannot automatically recover that upfront payment.
+
+01:32.469 --> 01:35.626
+The receipt shows that no funds remain protected.
+
+01:36.320 --> 01:39.328
+Fundora uses Cerebr circuit one on X Layer.
+
+01:39.498 --> 01:42.485
+It evaluates two conditions that the vault derives
+
+01:42.655 --> 01:44.916
+from the caller’s role and the order state.
+
+01:45.086 --> 01:49.161
+The vault also checks the exact amount, recipient, and order commitment.
+
+01:49.331 --> 01:52.168
+In Break Fundora, a read-only call tried to
+
+01:52.338 --> 01:55.389
+pay the merchant before the customer accepted delivery.
+
+01:55.559 --> 01:58.929
+Both official network endpoints observed the rejection.
+
+01:59.099 --> 02:01.574
+The protected amount remained unchanged.
+
+02:02.320 --> 02:07.291
+We start with independent Nigerian tailors who take orders through WhatsApp and Instagram.
+
+02:07.461 --> 02:11.578
+Direct outreach and fashion networks give us a path to pilot customers.
+
+02:11.748 --> 02:16.527
+Merchants could pay on completed orders or subscribe for branded links and reporting.
+
+02:16.697 --> 02:21.582
+Clearer deposits and reusable order records give both parties a reason to return.
+
+02:22.320 --> 02:23.216
+Fundora.
+
+02:23.386 --> 02:24.751
+Pay part upfront.
+
+02:24.921 --> 02:27.673
+Keep the rest protected until delivery.
+
+02:27.843 --> 02:30.403
+Try the order and follow the evidence.

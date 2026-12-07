@@ -21,19 +21,61 @@
     "id": "settle",
     "start": 43,
     "end": 75,
-    "line": "Here is the merchant order form. The tailor sets the payment split and shares an order link. This completed order used Fundora demo units on X Layer mainnet. The customer accepted the terms and funded the order. Funding paid forty thousand units to the tailor and protected sixty thousand. After the tailor submitted delivery, the customer accepted it. Tape Out authorized the protected payout, bringing the tailor’s total to a hundred thousand demo units."
+    "line": "Here is the merchant order form. The tailor sets the payment split and shares an order link. This completed order used Fundora demo units on X Layer mainnet. The customer accepted the terms and funded the order. Funding paid forty thousand units to the tailor and protected sixty thousand. After the tailor submitted delivery, the customer accepted it. Tape Out authorized the protected payout, bringing the tailor’s total to a hundred thousand demo units.",
+    "cuts": [
+      {
+        "start": 4,
+        "seconds": 10
+      },
+      {
+        "start": 24,
+        "seconds": 12
+      },
+      {
+        "source": "settlement-evidence",
+        "start": 5.5,
+        "seconds": 7,
+        "hold": 3.3,
+        "crop": [1200, 674, 320, 265]
+      }
+    ]
   },
   {
     "id": "refund",
     "start": 75,
     "end": 96,
-    "line": "The second mainnet order ended in eligible cancellation. The merchant approved it and the protected sixty thousand demo units returned to the customer. The tailor kept the forty thousand already released. Fundora cannot automatically recover that upfront payment. The receipt shows that no funds remain protected."
+    "line": "The second mainnet order ended in eligible cancellation. The merchant approved it and the protected sixty thousand demo units returned to the customer. The tailor kept the forty thousand already released. Fundora cannot automatically recover that upfront payment. The receipt shows that no funds remain protected.",
+    "cuts": [
+      {
+        "start": 33,
+        "seconds": 10,
+        "hold": 3.5
+      },
+      {
+        "source": "refund-evidence",
+        "start": 6.4,
+        "seconds": 7.5,
+        "hold": 0.3,
+        "crop": [1200, 674, 320, 390]
+      }
+    ]
   },
   {
     "id": "proof",
     "start": 96,
     "end": 122,
-    "line": "Fundora uses Cerebr circuit one on X Layer. It evaluates two conditions that the vault derives from the caller’s role and the order state. The vault also checks the exact amount, recipient, and order commitment. In Break Fundora, a read-only call tried to pay the merchant before the customer accepted delivery. Both official network endpoints observed the rejection. The protected amount remained unchanged."
+    "line": "Fundora uses Cerebr circuit one on X Layer. It evaluates two conditions that the vault derives from the caller’s role and the order state. The vault also checks the exact amount, recipient, and order commitment. In Break Fundora, a read-only call tried to pay the merchant before the customer accepted delivery. Both official network endpoints observed the rejection. The protected amount remained unchanged.",
+    "cuts": [
+      {
+        "start": 32,
+        "seconds": 8
+      },
+      {
+        "start": 16,
+        "seconds": 12,
+        "hold": 6.5
+      }
+    ]
   },
   {
     "id": "market",

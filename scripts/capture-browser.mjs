@@ -9,7 +9,8 @@ const recording = process.env.FUNDORA_VIDEO_DIR || "artifacts/video";
 const mainnet = Boolean(process.env.FUNDORA_STORYBOARD);
 const reference = process.argv.includes("--reference");
 const viewport = { width: 1920, height: 1080 };
-const folder = demo ? `${recording}/raw` : "artifacts/motion/raw";
+const motionDir = process.env.FUNDORA_MOTION_DIR || "artifacts/motion";
+const folder = demo ? `${recording}/raw` : `${motionDir}/raw`;
 mkdirSync(folder, { recursive: true });
 
 const browser = await chromium.launch({ executablePath });
@@ -56,6 +57,21 @@ async function record(id, path, action, duration) {
 
 if (demo) {
   const storyboard = JSON.parse(readFileSync(process.env.FUNDORA_STORYBOARD || "video/storyboard.json", "utf8"));
+  if (process.argv.includes("--receipts-only")) {
+    try {
+      for (const [id, label] of [
+        ["settlement-evidence", "Accept delivery and settle using TapeOut"],
+        ["refund-evidence", "Approve cancellation and refund using TapeOut"],
+      ]) await record(id, "/evidence", async page => {
+        const receipt = page.locator("#evidence .lab-case").filter({ hasText: label });
+        await receipt.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+        await receipt.getByText("TapeOut evaluated", { exact: false }).waitFor();
+      }, 8);
+    } finally {
+      await browser.close();
+    }
+    process.exit();
+  }
   const scenes = {
     hook: ["/", async page => { await page.screenshot({ path: `${recording}/thumbnail.png` }); }],
     problem: ["/", async page => { await to(page, "#research", "center"); }],
@@ -125,8 +141,13 @@ if (demo) {
       await page.evaluate(y => window.scrollTo({ top: y, behavior: "smooth" }), bounds.top + bounds.height * ratio);
       await hold(page, 2.7);
     }
+    await to(page, ".showcase", "center");
+    await page.locator(".showcase").getByRole("button", { name: "Review payment" }).click();
+    await hold(page, 2);
+    await page.locator(".showcase").getByRole("button", { name: "Final receipt" }).click();
+    await hold(page, 2);
     await to(page, ".outcomes", "center");
-    await hold(page, 5);
+    await hold(page, 4);
     await page.locator(".outcomes").getByRole("button", { name: "Eligible cancellation" }).click();
     await hold(page, 6);
     await to(page, ".receipt-track", "center");

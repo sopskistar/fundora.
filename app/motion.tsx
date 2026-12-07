@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 
 const currency = new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 });
@@ -117,10 +117,10 @@ export function Calculator() {
   </section>;
 }
 
-function OutcomeChoice({ value, onChange }: { value: "settle" | "refund"; onChange: (value: "settle" | "refund") => void }) {
+function OutcomeChoice({ value, onChange, disabled }: { value: "settle" | "refund"; onChange: (value: "settle" | "refund") => void; disabled?: boolean }) {
   return <div className="segmented" role="group" aria-label="Order outcome">
-    <button type="button" aria-pressed={value === "settle"} onClick={() => onChange("settle")}>Successful delivery</button>
-    <button type="button" aria-pressed={value === "refund"} onClick={() => onChange("refund")}>Eligible cancellation</button>
+    <button type="button" disabled={disabled} aria-pressed={value === "settle"} onClick={() => onChange("settle")}>Successful delivery</button>
+    <button type="button" disabled={disabled} aria-pressed={value === "refund"} onClick={() => onChange("refund")}>Eligible cancellation</button>
   </div>;
 }
 
@@ -187,7 +187,12 @@ const tutorial = [
   { title: "Check the protected balance", actor: "Merchant", copy: "The tailoring work can start with ₦40,000. The protected balance still belongs to this order.", button: "Continue" },
 ];
 
+const noSubscription = () => () => {};
+const browserReady = () => true;
+const serverRender = () => false;
+
 export function Tutorial() {
+  const ready = useSyncExternalStore(noSubscription, browserReady, serverRender);
   const [step, setStep] = useState(0);
   const [outcome, setOutcome] = useState<"settle" | "refund">("settle");
   const pending = step < tutorial.length ? tutorial[step] : undefined;
@@ -195,14 +200,14 @@ export function Tutorial() {
     <div className="tutorial-copy">
       <span className="pill">Interactive simulation · no wallet</span>
       <h1>Try a protected order.</h1>
-      <OutcomeChoice value={outcome} onChange={value => { setOutcome(value); setStep(0); }} />
+      <OutcomeChoice value={outcome} disabled={!ready} onChange={value => { setOutcome(value); setStep(0); }} />
       <div className="tutorial-step" aria-live="polite">
         <p className="step-count">Step {step + 1} of 7 · {pending?.actor ?? (step === 4 ? "Merchant" : "Customer")}</p>
         <h2>{pending?.title ?? (step === 4 ? outcome === "settle" ? "Submit delivery" : "Approve cancellation" : step === 5 ? outcome === "settle" ? "Accept the outfit" : "Check the refund" : "Review the final receipt")}</h2>
         <p>{pending?.copy ?? (step === 4 ? outcome === "settle" ? "Tell the customer the outfit is ready. The protected balance stays in the order." : "The tailor agrees to the cancellation. This authorizes the protected refund." : step === 5 ? outcome === "settle" ? "Confirm the outfit meets the fitting terms to pay out the protected balance." : "The refund is ₦60,000. The ₦40,000 released to the tailor is not automatically recoverable." : outcome === "settle" ? "Tailor received ₦40,000 upfront and ₦60,000 at acceptance. Customer refund: ₦0." : "Tailor received ₦40,000. Customer received a ₦60,000 refund. Protected balance: ₦0.")}</p>
       </div>
       <div className="buttons">
-        <button className="button" onClick={() => setStep(step === 6 ? 0 : step + 1)}>{pending?.button ?? (step === 4 ? outcome === "settle" ? "Mark as delivered" : "Approve eligible cancellation" : step === 5 ? outcome === "settle" ? "Accept delivery" : "View refund receipt" : "Replay journey")}</button>
+        <button className="button" disabled={!ready} onClick={() => setStep(step === 6 ? 0 : step + 1)}>{pending?.button ?? (step === 4 ? outcome === "settle" ? "Mark as delivered" : "Approve eligible cancellation" : step === 5 ? outcome === "settle" ? "Accept delivery" : "View refund receipt" : "Replay journey")}</button>
         <button className="button secondary" onClick={() => setStep(0)} disabled={step === 0}>Reset</button>
       </div>
     </div>

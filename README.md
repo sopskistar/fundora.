@@ -4,7 +4,7 @@
 
 Fundora is working-capital-aware programmable escrow for Nigerian custom-order businesses. A tailor can buy materials with the agreed upfront portion. The rest stays protected until the customer accepts delivery or the order qualifies for a refund.
 
-[Live application](https://fundora-one-iota.vercel.app) · [Interactive demo](https://fundora-one-iota.vercel.app/demo) · [Break Fundora](https://fundora-one-iota.vercel.app/break) · [Evidence](https://fundora-one-iota.vercel.app/evidence) · [Submission copy](docs/submission.md)
+[Live application](https://fundora-one-iota.vercel.app) · [Watch demo](https://fundora-one-iota.vercel.app/demo#watch) · [Interactive demo](https://fundora-one-iota.vercel.app/demo) · [Break Fundora](https://fundora-one-iota.vercel.app/break) · [Evidence](https://fundora-one-iota.vercel.app/evidence) · [Submission copy](docs/submission.md)
 
 ![Fundora homepage on the public release](public/fundora-screenshot.webp)
 

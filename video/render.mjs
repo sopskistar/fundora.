@@ -10,8 +10,10 @@ const run = (binary, args) => {
 };
 
 const stage = process.argv[2];
+const selected = process.env.FUNDORA_VIDEO_SCENES?.split(",");
 
 for (const item of stage === "--mix-only" ? [] : storyboard) {
+  if (selected && !selected.includes(item.id)) continue;
   const seconds = item.end - item.start;
   const source = `${folder}/raw/${item.id}.webm`;
   const dest = `${folder}/segments/${item.id}.mp4`;
@@ -21,7 +23,20 @@ for (const item of stage === "--mix-only" ? [] : storyboard) {
     filters.push(`drawtext=textfile=${folder}/display-url.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x163b30:boxborderw=14:x=(w-tw)/2:y=90`);
   }
   const encoding = ["-c:v", "libx264", "-threads", "3", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"];
-  if (item.id === "settle" && !process.env.FUNDORA_STORYBOARD) {
+  if (item.cuts?.length) {
+    const sources = [...new Set(item.cuts.map(cut => cut.source ?? item.id))];
+    const sourceArgs = sources.flatMap(id => ["-threads", "2", "-i", `${folder}/raw/${id}.webm`]);
+    const trims = item.cuts.map((cut, index) => {
+      const input = sources.indexOf(cut.source ?? item.id);
+      const hold = cut.hold ? `,tpad=stop_mode=clone:stop_duration=${cut.hold}` : "";
+      const crop = cut.crop ? [`crop=${cut.crop.join(":")}`] : [];
+      return `[${input}:v]trim=start=${cut.start}:end=${cut.start + cut.seconds},setpts=PTS-STARTPTS,${[...crop, ...filters].join(",")}${hold}[cut${index}]`;
+    });
+    const inputs = item.cuts.map((_, index) => `[cut${index}]`).join("");
+    const filter = `${trims.join(";")};${inputs}concat=n=${item.cuts.length}:v=1:a=0[shot]`;
+    run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...sourceArgs,
+      "-filter_complex", filter, "-map", "[shot]", "-t", String(seconds), ...encoding, dest]);
+  } else if (item.id === "settle" && !process.env.FUNDORA_STORYBOARD) {
     // Keep the resolved merchant form and confirmed receipt, skipping browser loading time between them.
     const filter = `[0:v]trim=start=9:end=18,setpts=PTS-STARTPTS,${filters.join(",")}[form];[0:v]trim=start=31:end=54,setpts=PTS-STARTPTS,${filters.join(",")}[receipt];[form][receipt]concat=n=2:v=1:a=0[shot]`;
     run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-threads", "2", "-i", source,

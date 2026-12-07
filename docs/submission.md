@@ -14,6 +14,8 @@ Fundora releases agreed working capital for Nigerian custom-order businesses and
 
 A tailor needs money to buy materials before sewing. A customer who pays everything upfront carries the risk of unfinished work. Reports from Port Harcourt and Lagos have documented late and unfinished custom work. Fundora gives both parties a single order link with the split, acceptance deadline and refund conditions fixed before funding.
 
+Nigeria Info FM documented a Port Harcourt customer whose aso-ebi outfits were unfinished before a wedding trip. Pulse Nigeria reported Lagos consumer agency complaints involving delayed and abandoned artisan work. These reports describe specific complaints. [Nigeria Info FM](https://www.nigeriainfo.fm/port-harcourt/news/homepage/port-harcourt-residents-lament-poor-service-from-local-artisans/) · [Pulse Nigeria](https://www.pulse.ng/story/how-to-report-artisans-lascopa-lagos-2026112510530386803) · [Research notes](research.md)
+
 ## Solution and innovation
 
 On an illustrative ₦100,000 outfit, the tailor gets ₦40,000 when the order is funded. The remaining ₦60,000 stays protected. Customer acceptance releases it to the tailor. Eligible cancellation returns only the protected ₦60,000. The vault commits each protected action to the exact order, actor, state, recipient and amount.
@@ -48,13 +50,14 @@ Verified liabilities after both outcomes: zero. [Full record](../evidence/mainne
 ## Public access and repository
 
 Repository: [sopskistar/fundora.](https://github.com/sopskistar/fundora.)
-Video is pending final capture from the verified public application.
+
+Demo video (2 minutes 31 seconds with captions): [Watch on Fundora](https://fundora-one-iota.vercel.app/demo#watch) · [Direct MP4](https://fundora-one-iota.vercel.app/fundora-demo.mp4).
 
 Production: [Fundora](https://fundora-one-iota.vercel.app) · [Interactive tutorial](https://fundora-one-iota.vercel.app/demo) · [Evidence](https://fundora-one-iota.vercel.app/evidence) · [Break Fundora](https://fundora-one-iota.vercel.app/break).
 
 ## Work completed during the event
 
-Consumer and market research, the Fundora order state machine and demo asset, the mutable-funds boundary, a verified TapeOut circuit integration, both mainnet settlements, a mobile web workflow, tutorial and security evidence.
+Consumer and market research, the Fundora order state machine and demo asset, a verified TapeOut circuit integration, both mainnet payment outcomes, a mobile web workflow, an interactive tutorial and security evidence.
 
 ## Limitations and roadmap
 

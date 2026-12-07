@@ -56,7 +56,7 @@ export default function Evidence() {
       {[
         ["Funded orders", "2"],
         ["Working capital released", amount(BigInt(settled.released) + BigInt(refunded.released))],
-        ["Protected after funding", amount(BigInt(settled.settled) + BigInt(refunded.refunded))],
+        ["Protected across both orders", amount(BigInt(settled.settled) + BigInt(refunded.refunded))],
         ["Completed settlement", amount(BigInt(settled.settled))],
         ["Refunded on cancellation", amount(BigInt(refunded.refunded))],
         ["Remaining liability", amount(BigInt(accounting?.liability ?? "0"))],

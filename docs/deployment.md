@@ -1,6 +1,6 @@
 # Deploying Fundora
 
-Production URL: [fundora-one-iota.vercel.app](https://fundora-one-iota.vercel.app). The public deployment serves the simulator, research, recorded fork evidence and security lab. It requires no RPC keys. The public merchant transaction UI enables itself only when the isolated demo asset and vault are configured. Never point the site at a fork RPC or use fork addresses on a public production environment.
+Production URL: [fundora-one-iota.vercel.app](https://fundora-one-iota.vercel.app). The public deployment reads the X Layer mainnet vault directly and serves the order UI, simulator, research, receipt archive and security lab. No private RPC keys are required. Never point the site at a fork RPC or use fork addresses on a public production environment.
 
 ## Isolated X Layer mainnet fork
 
@@ -25,19 +25,19 @@ The script requires a loopback Anvil chain, writes an ignored `.env.local`, and 
 6. Run both demo orders with the approved separate wallets. Capture assets, logs, events, liability, gas, commitments, block and explorer URLs. Publish only confirmed mainnet receipts. Add the intended chain, RPC, Fundora address, demo asset address and deployment block to the Vercel production environment. Run the production smoke checks.
 7. Document the pushed source commit and the Vercel deployment source. Verify the homepage, demo, evidence and order routes with a public browser.
 
-No mainnet Fundora deployment exists in the recorded fork evidence. The organizer form is linked from the event page and currently requires accessible organizer form permissions.
+The historical fork archive remains available separately from the verified public-chain receipts.
 
 ### Funding rehearsal
 
-A read-only placeholder-address rehearsal at X Layer block **77889236** used a max fee of **60,000,003 wei per gas** and a 25% gas-limit buffer. The estimate uses measured fork transactions, with additional headroom for order creation. Wallet-specific balance queries and nonce-derived deployment targets are pending until the three dedicated addresses have been verified.
+The actual dedicated-wallet plan was rehearsed on a fork of X Layer block **77905668**. The quote used a max fee of **60,000,003 wei per gas** and a 25% gas-limit buffer. Both endpoints agreed on the starting balances, nonces and chain.
 
-| Role | Planned actions | Estimated gas | Gas ceiling | Preliminary OKB ceiling |
+| Role | Planned actions | Estimated gas | Gas ceiling | Approved OKB ceiling |
 |---|---|---:|---:|---:|
-| Deployer | Demo asset and vault deployment | 2,696,083 | 3,370,104 | 0.00021 |
-| Merchant | Two creation transactions, delivery and merchant-approved cancellation | 754,471 | 943,090 | 0.00006 |
-| Customer | Two acceptances, two approvals, two funding transactions and delivery settlement | 595,365 | 744,208 | 0.00005 |
+| Deployer | Demo asset and vault deployment | 2,696,095 | 3,370,119 | 0.00021 |
+| Merchant | Two creation transactions, delivery and merchant-approved cancellation | 707,351 | 884,191 | 0.00006 |
+| Customer | Two acceptances, two approvals, two funding transactions and delivery settlement | 605,418 | 756,776 | 0.00005 |
 
-Total preliminary ceiling **0.00032 OKB**. The output from the real-wallet run determines recommended funding after each verified balance is subtracted. The initial demo units are minted to the customer by the deployment. Settlement and cancellation evaluate the existing circuit without a separate TapeOut fee.
+Total approved ceiling **0.00032 OKB**. Confirmed gas expenditure was **0.000078706863935343 OKB**. The initial demo units are minted to the customer by the deployment. Settlement and cancellation evaluate the existing circuit without a separate TapeOut fee.
 
 ### Rehearsed transaction plan and local signing
 
@@ -46,7 +46,7 @@ Run the unsigned planner with `FUNDORA_REHEARSE=1` and point `FUNDORA_ANVIL` at 
 After funding and approval, use the checksum supplied with the spending request:
 
 ```bash
-cd /home/sopski/projects/fundora
+cd /path/to/fundora
 node scripts/sign-mainnet.mjs artifacts/mainnet-unsigned.json <approved-sha256> --check
 node scripts/sign-mainnet.mjs artifacts/mainnet-unsigned.json <approved-sha256> 1
 ```

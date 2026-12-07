@@ -1,6 +1,6 @@
 # TapeOut integration
 
-Mainnet network information: X Layer chain 196, gas asset OKB, RPCs `https://rpc.xlayer.tech` and `https://xlayerrpc.okx.com`. Current official testnet chain ID is 1952. Fundora’s recorded integration runs on a local fork of chain 196. [OKX network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information)
+Mainnet network information: X Layer chain 196, gas asset OKB, RPCs `https://rpc.xlayer.tech` and `https://xlayerrpc.okx.com`. Current official testnet chain ID is 1952. Fundora’s vault and both canonical payout paths have verified receipts on chain 196. A separate fork suite reproduces the underlying checks. [OKX network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information)
 
 Processor: `0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF`
 Circuit: Cerebr #1, two NAND gates forming AND.
@@ -14,6 +14,8 @@ ABI: `circuitInfo(uint256)(uint32,uint32,uint32,uint32)`, `netlist(uint256)(byte
 | Inputs 00, 01, 02, 03 | Outputs 00, 00, 00, 01 |
 | View execution | No protocol payment or circuit mint. In a transaction, execution consumes gas. |
 | Initial verification | Live X Layer RPC and fork tests pinned to block 77885023 |
+
+The successful delivery transaction at block 77907722 and the refund transaction at block 77907761 each emitted a positive `TapeOutDecision` for the exact order commitment. The two official RPCs agreed on the receipts. [Settlement on X Layer](https://www.okx.com/web3/explorer/xlayer/tx/0x5087234f79b87bb4e6181fffe29082eb290dae90b747e3faf46a4f1912ed889c) · [Refund on X Layer](https://www.okx.com/web3/explorer/xlayer/tx/0x2f04c9863bc0d873a9b8bc83bc9c07589fded5ec8247bc998040c4ded6c39cfd)
 
 The vault derives pin 0 from the caller’s relationship to the order, and pin 1 from its state and applicable deadlines. It performs a gas-bounded static call to the immutable address and requires the exact ABI encoding of one byte `0x01` to proceed with customer acceptance, merchant cancellation or dispute resolution. It independently enforces caller and state restrictions, fixed recipients and amount conservation. An independent timeout refund remains available if the processor becomes unavailable.
 

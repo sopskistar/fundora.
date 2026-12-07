@@ -50,7 +50,12 @@ try {
   }
   const response = await page.request.get("/api/evidence");
   expect(response.ok()).toBe(true);
-  expect((await response.json()).source).toBe("mainnet");
+  const live = await response.json();
+  expect(live.source).toBe("mainnet");
+  expect(BigInt(live.block ?? "0")).toBeGreaterThanOrEqual(BigInt(evidence.receipts[12].block));
+  for (const closing of [evidence.receipts[7], evidence.receipts[12]]) {
+    expect(live.records.some(item => item.hash === closing.hash)).toBe(true);
+  }
   await page.goto("/break");
   await expect(page.getByRole("heading", { name: "Checks on X Layer mainnet" })).toBeVisible();
   await page.getByText("Withdraw before delivery acceptance").click();
@@ -60,6 +65,16 @@ try {
     await expect(page.getByRole("heading", { name: "Try a protected order." })).toBeVisible();
     await page.getByRole("button", { name: "Create illustrative order" }).click();
     await expect(page.getByRole("button", { name: "Agree to payment terms" })).toBeVisible();
+  }
+  if (process.env.FUNDORA_VERIFY_DEMO_MEDIA === "1") {
+    await page.goto("/demo#watch");
+    const video = page.getByLabel("Fundora product demonstration");
+    await expect(video).toBeVisible();
+    await expect.poll(() => video.evaluate(el => el.duration), { timeout: 15000 }).toBeCloseTo(151, 0);
+    await expect.poll(() => video.evaluate(el => el.textTracks[0]?.cues?.length ?? 0)).toBeGreaterThan(0);
+    const range = await page.request.get("/fundora-demo.mp4", { headers: { Range: "bytes=0-1023" } });
+    expect(range.status()).toBe(206);
+    console.log("Verified public video duration, loaded captions and byte-range playback.");
   }
   await page.goto("/create");
   await expect(page.getByRole("button", { name: "Review in wallet and create order" })).toBeVisible();
