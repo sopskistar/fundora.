@@ -1,0 +1,21 @@
+{
+  "feeAsset": "Success",
+  "results": {
+    "testAlteredCommitmentAndRejectedTapeOutResult()": "Success",
+    "testBothOutcomesAndIsolation()": "Success",
+    "testCrossOrderAuthorizationAndActionBinding()": "Success",
+    "testDisputedFundsWaitForResolverAndHaveTimeout()": "Success",
+    "testDuplicateRefundAndSettlementAfterCancellation()": "Success",
+    "testDuplicateSettlementAndReplay()": "Success",
+    "testFeeAssetCannotLeavePartiallyFundedOrder()": "Success",
+    "testFundingOnlyByCustomerAndOnlyOnce()": "Success",
+    "testFuzzExactIntegerAccounting(uint128,uint128)": "Success",
+    "testLateDeliveryCannotResetRefundClock()": "Success",
+    "testPrematureCancellationAndReviewBoundary()": "Success",
+    "testPrematureSettlement()": "Success",
+    "testResolverCanOnlyPayFixedRecipient()": "Success",
+    "testTermsMismatchAndSecondAcceptance()": "Success",
+    "testUnauthorizedApprovalAndRefund()": "Success",
+    "testZeroAmountsAndEmptyProtectedBalance()": "Success"
+  }
+}

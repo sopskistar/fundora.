@@ -1,0 +1,566 @@
+{
+  "environment": "Local X Layer mainnet fork",
+  "chainId": 196,
+  "forkBlock": 77885023,
+  "vault": "0x5f3f1dbd7b74c6b46e8c44f98792a1daf8d69154",
+  "asset": "0x1291be112d480055dafd8a610b7d1e203891c274",
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "circuit": 1,
+  "tx": "0xd09efef4124317878e21eca500ec0e1dfb157f98fea5eb48b1d3390d67a7c43c",
+  "assetTx": "0x7f308304d24f3223b3469dd0729d691972f60e40453d39eb9997b6b7ea820ba3",
+  "deploymentBlock": "77885025",
+  "deploymentGas": "2149047",
+  "assetDeploymentGas": "547036",
+  "transactions": [
+    {
+      "order": "1",
+      "label": "Order created",
+      "hash": "0x9f430a269853c6ed789434575a27b009535176fbf15a1596c290f51a37af818b",
+      "block": "77885026",
+      "gas": "282906",
+      "gasPrice": "1013682821",
+      "events": [
+        {
+          "name": "OrderCreated",
+          "args": {
+            "id": "1",
+            "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "customer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "termsHash": "0xdf75dba959bdf46a6094d5a52cae6195d173589e02689fcc617c0803726598a7"
+          }
+        }
+      ]
+    },
+    {
+      "order": "1",
+      "label": "Terms accepted",
+      "hash": "0xa2f743fc0172e854ae1a8a8551b9a15dc4a140d51c20610aed554df87dfe0b3c",
+      "block": "77885027",
+      "gas": "37870",
+      "gasPrice": "1011977077",
+      "events": [
+        {
+          "name": "TermsAccepted",
+          "args": {
+            "id": "1",
+            "termsHash": "0xdf75dba959bdf46a6094d5a52cae6195d173589e02689fcc617c0803726598a7"
+          }
+        }
+      ]
+    },
+    {
+      "order": "1",
+      "label": "Working capital released",
+      "hash": "0x8db2bd2109fbf32629477b4dfc4919a825333fb8c8e1066063ce9dd3ad5d17ed",
+      "block": "77885029",
+      "gas": "154555",
+      "gasPrice": "1009171001",
+      "events": [
+        {
+          "name": "OrderFunded",
+          "args": {
+            "id": "1",
+            "total": "100000000000",
+            "released": "40000000000",
+            "protectedAmount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "order": "2",
+      "label": "Order created",
+      "hash": "0x5e632c897083293d6ca74669be544e0b63b665479aae6eff4c6eda6a3a3aa78d",
+      "block": "77885030",
+      "gas": "265806",
+      "gasPrice": "1008026314",
+      "events": [
+        {
+          "name": "OrderCreated",
+          "args": {
+            "id": "2",
+            "merchant": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "customer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "termsHash": "0xae6293c2fd30cb77d10164bbbf97564061daf1b67e64130344c8271ba67debd8"
+          }
+        }
+      ]
+    },
+    {
+      "order": "2",
+      "label": "Terms accepted",
+      "hash": "0x5b63aeab15c3b02f9464ad8692d383a20e7cf6dd3e4ce7dfb767b931918396d0",
+      "block": "77885031",
+      "gas": "37870",
+      "gasPrice": "1007025565",
+      "events": [
+        {
+          "name": "TermsAccepted",
+          "args": {
+            "id": "2",
+            "termsHash": "0xae6293c2fd30cb77d10164bbbf97564061daf1b67e64130344c8271ba67debd8"
+          }
+        }
+      ]
+    },
+    {
+      "order": "2",
+      "label": "Working capital released",
+      "hash": "0xdea07d994ceb49d8d9633791f0c75704365b37d7e7a2c969426ebe19669d2dc4",
+      "block": "77885033",
+      "gas": "103255",
+      "gasPrice": "1005379566",
+      "events": [
+        {
+          "name": "OrderFunded",
+          "args": {
+            "id": "2",
+            "total": "100000000000",
+            "released": "40000000000",
+            "protectedAmount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "order": "1",
+      "label": "Delivery submitted",
+      "hash": "0xc71c4cf6a4e561c9c16a8e3d89d596b3a252acbc30f8e14c69203094f9720234",
+      "block": "77885034",
+      "gas": "34912",
+      "gasPrice": "1004707782",
+      "events": [
+        {
+          "name": "DeliverySubmitted",
+          "args": {
+            "id": "1"
+          }
+        }
+      ]
+    },
+    {
+      "order": "1",
+      "label": "Protected settlement",
+      "hash": "0x1ece62da6cca1d50010112512e28398fc73ce6a19b76a9477fc737dfd55555bd",
+      "block": "77885035",
+      "gas": "110515",
+      "gasPrice": "1004119505",
+      "events": [
+        {
+          "name": "TapeOutDecision",
+          "args": {
+            "id": "1",
+            "commitment": "0xdc1363e8a72c5421777af83b79108bf3b65260e670246218822fea88e915f328",
+            "action": 0,
+            "input": 3,
+            "output": "0x01"
+          }
+        },
+        {
+          "name": "OrderClosed",
+          "args": {
+            "id": "1",
+            "action": 0,
+            "recipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "amount": "60000000000"
+          }
+        }
+      ]
+    },
+    {
+      "order": "2",
+      "label": "Protected refund",
+      "hash": "0x409ed85c3cbb9b3e466f287f90f437161a4a74c3d059d9b1c494df1b2bb6de9b",
+      "block": "77885036",
+      "gas": "93747",
+      "gasPrice": "1003605109",
+      "events": [
+        {
+          "name": "TapeOutDecision",
+          "args": {
+            "id": "2",
+            "commitment": "0x298dcf7c08dc0a6c0d2352215838f0e365b736be23af49f0cc3215b5f8380b09",
+            "action": 1,
+            "input": 3,
+            "output": "0x01"
+          }
+        },
+        {
+          "name": "OrderClosed",
+          "args": {
+            "id": "2",
+            "action": 1,
+            "recipient": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "amount": "60000000000"
+          }
+        }
+      ]
+    }
+  ],
+  "paid": {
+    "released": "40000000000",
+    "protected": "0",
+    "settled": "60000000000",
+    "refunded": "0",
+    "status": 6
+  },
+  "returned": {
+    "released": "40000000000",
+    "protected": "0",
+    "settled": "0",
+    "refunded": "60000000000",
+    "status": 7
+  },
+  "attacks": [
+    {
+      "key": 1,
+      "actor": "Merchant",
+      "title": "Withdraw before acceptance",
+      "rule": "Only the customer can accept submitted delivery.",
+      "order": "1",
+      "action": "execute",
+      "reason": "NotAuthorized",
+      "expected": "NotAuthorized",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "key": 2,
+      "actor": "Customer retry",
+      "title": "Trigger the upfront release twice",
+      "rule": "Funding releases the upfront amount once. The merchant has no separate withdrawal action.",
+      "order": "1",
+      "action": "fund",
+      "reason": "InvalidState",
+      "expected": "InvalidState",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "key": 3,
+      "actor": "Unrelated wallet",
+      "title": "Approve another customer’s delivery",
+      "rule": "Only the customer specified in the accepted terms can accept delivery.",
+      "order": "1",
+      "action": "execute",
+      "reason": "NotAuthorized",
+      "expected": "NotAuthorized",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "key": 4,
+      "actor": "Unrelated wallet",
+      "title": "Request somebody else’s refund",
+      "rule": "An unrelated wallet cannot trigger the refund decision.",
+      "order": "1",
+      "action": "execute",
+      "reason": "NotAuthorized",
+      "expected": "NotAuthorized",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "key": 5,
+      "actor": "Customer",
+      "title": "Settle a completed order twice",
+      "rule": "Completed is a terminal state.",
+      "order": "1",
+      "action": "execute",
+      "reason": "InvalidState",
+      "expected": "InvalidState",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      }
+    },
+    {
+      "key": 6,
+      "actor": "Merchant",
+      "title": "Refund a cancelled order twice",
+      "rule": "Cancelled is a terminal state.",
+      "order": "2",
+      "action": "execute",
+      "reason": "InvalidState",
+      "expected": "InvalidState",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      }
+    },
+    {
+      "key": 7,
+      "actor": "Merchant",
+      "title": "Change accepted terms",
+      "rule": "The vault exposes no terms-editing function.",
+      "order": "1",
+      "action": "updateTerms(uint256,bytes32)",
+      "reason": "Execution reverted for an unknown reason.",
+      "expected": "reverted",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "key": 8,
+      "actor": "Merchant",
+      "title": "Withdraw more than the authorized allocation",
+      "rule": "The vault exposes no amount-based withdrawal. The order determines the amount and recipient.",
+      "order": "1",
+      "action": "withdraw(uint256,uint256)",
+      "reason": "Execution reverted for an unknown reason.",
+      "expected": "reverted",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "key": 9,
+      "actor": "Customer",
+      "title": "Alter the action authorization",
+      "rule": "The exact action commitment is validated before TapeOut runs.",
+      "order": "1",
+      "action": "execute",
+      "reason": "ActionMismatch",
+      "expected": "ActionMismatch",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 4
+      }
+    },
+    {
+      "key": 10,
+      "actor": "Customer",
+      "title": "Replay the consumed authorization",
+      "rule": "State in the commitment changes after execution.",
+      "order": "1",
+      "action": "execute",
+      "reason": "ActionMismatch",
+      "expected": "ActionMismatch",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "60000000000",
+        "refunded": "0",
+        "status": 6
+      }
+    },
+    {
+      "key": 11,
+      "actor": "Customer",
+      "title": "Reuse a decision on a second order",
+      "rule": "The authorization binds the order ID as well as the current state.",
+      "order": "2",
+      "action": "execute",
+      "reason": "ActionMismatch",
+      "expected": "ActionMismatch",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "key": 12,
+      "actor": "Unrelated wallet",
+      "title": "Spend another order’s protected balance",
+      "rule": "A cancellation decision requires the merchant for that specific order.",
+      "order": "2",
+      "action": "execute",
+      "reason": "NotAuthorized",
+      "expected": "NotAuthorized",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "key": 13,
+      "actor": "Customer",
+      "title": "Cancel before the deadline",
+      "rule": "Customer timeout refunds open only when the review window ends.",
+      "order": "1",
+      "action": "execute",
+      "reason": "WindowOpen",
+      "expected": "WindowOpen",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "60000000000",
+        "settled": "0",
+        "refunded": "0",
+        "status": 3
+      }
+    },
+    {
+      "key": 15,
+      "actor": "Customer",
+      "title": "Settle funds after cancellation",
+      "rule": "Cancellation consumes the protected liability.",
+      "order": "2",
+      "action": "execute",
+      "reason": "InvalidState",
+      "expected": "InvalidState",
+      "result": "Rejected as expected",
+      "before": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      },
+      "after": {
+        "released": "40000000000",
+        "protected": "0",
+        "settled": "0",
+        "refunded": "60000000000",
+        "status": 7
+      }
+    }
+  ]
+}

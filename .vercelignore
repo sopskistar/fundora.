@@ -1,0 +1,8 @@
+.env*
+!.env.example
+out
+cache
+broadcast
+artifacts
+playwright-report
+test-results

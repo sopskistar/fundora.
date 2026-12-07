@@ -1,0 +1,10 @@
+# Security model
+
+- The accepted terms and recipient wallet addresses are immutable. Caller restrictions apply to every balance-changing action. The chosen resolver can act only on a disputed order within seven days and can award the entire protected balance to one existing party.
+- Funding and closing use a fixed, non-rebasing demo asset, SafeERC20, source-and-destination balance-delta checks, effects before transfer, and reentrancy guards. Fee-on-transfer funding reverts atomically. Rebasing is unsupported and the demo deployment must use the supplied fixed-supply asset.
+- Every funded order conserves principal. Liability is added only at funding and removed once at closing. Other orders cannot draw against it. No owner can sweep or redirect customer funds. Unexpected tokens or excess transfers are outside order accounting.
+- Shipment or photo evidence is evaluated by people. Reporting delivery cannot release funds. Merchant cancellation and customer timeout refunds return only the protected allocation. A party can withhold voluntary acceptance, with the bounded review and dispute process governing the remaining funds.
+- Upfront payments cannot be clawed back by the vault. Statutory consumer rights may require separate remedies. A lost wallet can prevent that party from acting. Fundora holds no key-recovery powers.
+- TapeOut inputs are derived from authenticated caller and live order state. Two independent local predicates prevent a modified circuit from granting unauthorized access. A failed evaluation blocks immediate authorization. Timeout refunds preserve eventual recovery subject to token availability and customer key access.
+- Browser orders expose terms, addresses and public transaction details. Never put names, addresses, body measurements or other sensitive data into public terms. The default public mode offers instruction and evidence until a correctly configured deployment exists.
+- Tests and internal review are not an independent smart-contract audit. The dispute workflow is a prototype.
